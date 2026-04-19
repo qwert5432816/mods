@@ -1,0 +1,277 @@
+{"Format":"2.4.0",
+"ConfigSchema": {
+  "No Cost Washing Machine": {"AllowValues": "True,False",
+  "Default": "False"},
+},
+ "Changes": [
+    {"Action":"Load",
+    "Target":"FRL_LaundryMachines/AnimatedWasher, FRL_LaundryMachines/AnimatedWasherWide, FRL_LaundryMachines/AnimatedWasherTall",
+    "FromFile":"assets/{{TargetWithoutPath}}.png"},
+    {
+        "Action":"EditData",
+        "Target":"Data/Furniture",
+        "Entries": {
+            "FRL_HxWLaundryMachine":"FRL_HxWLaundryMachine/other/2 2/2 1/1/5000/2/Laundry Machine Combo/0/FRL_LaundryMachines\\AnimatedWasherWide/true/furniture_machine dont_draw_held_object_while_processing",
+            "FRL_HxWLaundryMachineShort":"FRL_HxWLaundryMachineShort/other/1 2/1 1/1/5000/2/Washing Machine/0/FRL_LaundryMachines\\AnimatedWasher/true/furniture_machine dont_draw_held_object_while_processing",
+            "FRL_HxWLaundryMachineTall":"FRL_HxWLaundryMachineTall/decor/1 3/1 1/1/5000/2/Laundry Machine Stacked/0/FRL_LaundryMachines\\AnimatedWasherTall/true/furniture_machine dont_draw_held_object_while_processing dont_draw_held_object_when_ready",
+        }
+    },
+{
+    "Action":"EditData",
+    "Target":"Data/Furniture",
+    "TextOperations": [
+        {"Operation":"ReplaceDelimited",
+        "Target": ["Entries", "FRL_HxWLaundryMachine"],
+        "Search": "5000",
+        "Value":"0",
+        "Delimiter": "/"
+        }
+    ],
+    "When": {
+        "No Cost Washing Machine": true
+    }
+},
+{
+    "Action":"EditData",
+    "Target":"Data/Furniture",
+    "TextOperations": [
+        {"Operation":"ReplaceDelimited",
+        "Target": ["Entries", "FRL_HxWLaundryMachineShort"],
+        "Search": "5000",
+        "Value":"0",
+        "Delimiter": "/"
+        }
+    ],
+    "When": {
+        "No Cost Washing Machine": true
+    }
+},
+{
+    "Action":"EditData",
+    "Target":"Data/Furniture",
+    "TextOperations": [
+        {"Operation":"ReplaceDelimited",
+        "Target": ["Entries", "FRL_HxWLaundryMachineTall"],
+        "Search": "5000",
+        "Value":"0",
+        "Delimiter": "/"
+        }
+    ],
+    "When": {
+        "No Cost Washing Machine": true
+    }
+},
+//Add Laundry Machines to Robin's Shop
+{"Action":"EditData",
+"Target":"Data/Shops",
+"TargetField":["Carpenter", "Items"],
+"Entries": {
+	"FRL_HxWLaundryMachine": {
+        "Price": -1,
+        "AvailableStock": -1,
+        "AvailableStockLimit": "Global",
+        "AvoidRepeat": false,
+        "Id": "(F)FRL_HxWLaundryMachine",
+        "ItemId": "(F)FRL_HxWLaundryMachine",
+      },
+	  "FRL_HxWLaundryMachineShort": {
+        "Price": -1,
+        "AvailableStock": -1,
+        "AvailableStockLimit": "Global",
+        "AvoidRepeat": false,
+        "UseObjectDataPrice": false,
+        "Id": "(F)FRL_HxWLaundryMachineShort",
+        "ItemId": "(F)FRL_HxWLaundryMachineShort",
+	},
+    "FRL_HxWLaundryMachineTall": {
+        "Price": -1,
+        "AvailableStock": -1,
+        "AvailableStockLimit": "Global",
+        "AvoidRepeat": false,
+        "UseObjectDataPrice": false,
+        "Id": "(F)FRL_HxWLaundryMachineTall",
+        "ItemId": "(F)FRL_HxWLaundryMachineTall",
+	},
+	},
+"MoveEntries": [
+                { "Id": "(F)FRL_HxWLaundryMachine", "BeforeId": "(F)1443" }, 
+				{ "Id": "(F)FRL_HxWLaundryMachineShort", "BeforeId": "(F)FRL_HxWLaundryMachine" },
+                { "Id": "(F)FRL_HxWLaundryMachineTall", "AfterId": "(F)FRL_HxWLaundryMachine" }
+            ]
+},
+//Add Clothing Outputs to Laundry Machines
+    {
+        "Action":"EditData",
+        "Target": "selph.ExtraMachineConfig/ExtraOutputs",
+        "Entries": {
+            "CleanLaundry": {
+                "RandomItemId": ["RANDOM_ITEMS (S)", "RANDOM_ITEMS (P)", "(O)428"],
+            },
+            "CleanLaundry2": {
+                "RandomItemId": ["RANDOM_ITEMS (S)", "RANDOM_ITEMS (P)", "(O)428"],
+            },
+        }
+    },
+    {
+    "Action":"EditData",
+    "Target":"Data/Machines",
+    "Entries": {
+        "(F)FRL_HxWLaundryMachine": {
+            "HasInput":false,
+            "HatOutput":true,
+            "OutputRules": [
+                {
+                "Id": "Default",
+                "Triggers": [
+                {
+                    "Id": "DayUpdate",
+                    "Trigger": "MachinePutDown, OutputCollected",
+                    "RequiredItemId": null,
+                },
+            ],
+            "OutputItem": [
+                {
+                    "Id":"Default",
+                    "CustomData": {
+                        "selph.ExtraMachineConfig.ExtraOutputIds": "CleanLaundry"},
+                    "ItemId": "selph.ExtraMachineConfig.Holder",
+                    "MaxItems":1,
+                    "ObjectColor":"White",
+                    "MinStack":1,
+                    "MaxStack":-1,
+                }
+            ],
+            "DaysUntilReady": 1
+            }
+        ],
+        "WorkingEffects": [
+            {
+            "Id":"Default",
+            "ShakeDuration":100,
+            "Frames": [2,4,6,8],
+            "Interval": 200,
+            "WorkingEffectChance": 1,
+        },
+    ]
+        }    
+        }
+    },
+    {
+        "Action":"EditData",
+        "Target":"Data/Machines",
+        "Entries": {
+            "(F)FRL_HxWLaundryMachineShort": {
+                "HasInput":false,
+                "HatOutput":true,
+                "OutputRules": [
+                    {
+                    "Id": "Default",
+                    "Triggers": [
+                    {
+                        "Id": "DayUpdate",
+                        "Trigger": "MachinePutDown, OutputCollected",
+                        "RequiredItemId": null,
+                    }
+                ],
+                "OutputItem": [
+                    {
+                        "Id":"Default",
+                        "CustomData": {
+                            "selph.ExtraMachineConfig.ExtraOutputIds": "CleanLaundry"},
+                        "ItemId": "selph.ExtraMachineConfig.Holder",
+                        "MaxItems":1,
+                        "ObjectColor":"White",
+                        "MinStack":1,
+                        "MaxStack":-1,
+                    }
+                ],
+                "DaysUntilReady": 1,
+                }
+            ],
+            "WorkingEffects": [
+                {
+                "Id":"Default",
+                "Frames": [1,2,3,4],
+                "Interval": 200,
+                "WorkingEffectChance": 1,
+            },
+        ]
+            }    
+            }
+        },
+        {
+            "Action":"EditData",
+            "Target":"Data/Machines",
+            "Entries": {
+                "(F)FRL_HxWLaundryMachineTall": {
+                    "HasInput":false,
+                    "HatOutput":true,
+                    "OutputRules": [
+                        {
+                        "Id": "Default",
+                        "Triggers": [
+                        {
+                            "Id": "DayUpdate",
+                            "Trigger": "MachinePutDown, OutputCollected",
+                            "RequiredItemId": null,
+                        }
+                    ],
+                    "OutputItem": [
+                        {
+                            "Id":"Default",
+                            "CustomData": {
+                                "selph.ExtraMachineConfig.ExtraOutputIds": "CleanLaundry"},
+                            "ItemId": "selph.ExtraMachineConfig.Holder",
+                            "MaxItems":1,
+                            "ObjectColor":"White",
+                            "MinStack":1,
+                            "MaxStack":-1,
+                        }
+                    ],
+                    "DaysUntilReady": 1,
+                    }
+                ],
+                "WorkingEffects": [
+                    {
+                    "Id":"Default",
+                    "Frames": [1,2,3,4],
+                    "Interval": 200,
+                    "WorkingEffectChance": 1,
+                },
+            ]
+                }    
+                }
+            },
+            {
+                "Action":"EditData",
+                "Target":"Data/Machines",
+                "TargetField":["(BC)20","OutputRules"],
+                "Entries":{
+                    "FRL_HxWLaundryMachine.Clothing": {
+                        "Id":"FRL_HxWLaundryMachine.Clothing",
+                        "Triggers":[ {
+                            "Id":"Default_FRL_HxWLaundryMachine.Cloth",
+                            "Trigger":"ItemPlacedInMachine",
+                            "RequiredTags": ["category_clothing"],
+                            "RequiredCount":1},
+                            {
+                                "Id":"Default_FRL_HxWLaundryMachine.Hats",
+                                "Trigger":"ItemPlacedInMachine",
+                                "RequiredTags": ["category_hat"],
+                                "RequiredCount":1}
+                        ],
+                            "UseFirstValidOutput": true,
+                            "OutputItem":[
+                                {
+                                    "Id": "(O)428",
+                                    "ItemId": "(O)428",
+                                    "MinStack": 1,
+                                    "MaxStack": 1,
+                                },
+                            ],
+                            "MinutesUntilReady": 30
+                    },
+                }
+            },
+]
+    }

@@ -1,0 +1,34 @@
+{
+  "cordialityList": [
+    {
+      "farmer": "锈修潘",
+      "npc": "Leah",
+      "point": 0.0
+    },
+    {
+      "farmer": "锈修潘",
+      "npc": "Linus",
+      "point": 0.0
+    },
+    {
+      "farmer": "锈修潘",
+      "npc": "Elliott",
+      "point": 0.0
+    },
+    {
+      "farmer": "锈修潘",
+      "npc": "Sam",
+      "point": 14.0
+    },
+    {
+      "farmer": "锈修潘",
+      "npc": "Sebastian",
+      "point": 0.0
+    },
+    {
+      "farmer": "锈修潘",
+      "npc": "Marnie",
+      "point": 36.0
+    }
+  ]
+}

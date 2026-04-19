@@ -1,0 +1,23 @@
+{
+    "Name": "[CP] Laundry Machines",
+    "Author": "fireredlily",
+    "Version": "1.1.0",
+    "Description": "Adds washing machine furniture items that provides one piece of clothing per day.",
+    "UniqueID": "FireRedLily.LaundryMachines",
+    "MinimumApiVersion": "4.0.7",
+    "UpdateKeys": ["Nexus:31683"],
+    "ContentPackFor": {
+      "UniqueID": "Pathoschild.ContentPatcher"
+    },
+    "Dependencies": [
+      { "UniqueID":"hxw.tilesheets",
+      "IsRequired":true
+        },
+      { "UniqueID": "selph.ExtraMachineConfig",
+      "IsRequired":true
+        },
+      { "UniqueID": "selph.FurnitureMachine",
+      "IsRequired":true
+        }
+	]
+  }
